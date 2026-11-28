@@ -21,7 +21,7 @@ $: s("hh(<3 5 7 5>,8,<0 2>)").bank("mpc1000")
   .room(.7)
   .mask("<0 0 1 1 1 1>")
 
-// Bass
+// Happy Bass
 $: note("<d2 b1 g1 a1 d2 f#1 b1 e2>")
   .struct("[~ x]*4")
   .s("square")
@@ -36,7 +36,7 @@ $: note("<d1 b0 g0 a0 d1 f#0 b0 e1>")
   .lpf(120).gain(.6).orbit(2)
   .mask("<0 0 0 1 1 1 1 1>")
 
-// Pads
+// Happy Pads
 $: chord("<D^7 Bm9 G^7 A7sus D^7 F#m7 Bm9 Em9>").voicing()
   .s("<gm_pad_halo:2 gm_pad_halo:0>")
   .attack(1.5).release(3)
@@ -48,6 +48,34 @@ $: chord("<D^7 Bm9 G^7 A7sus D^7 F#m7 Bm9 Em9>").anchor("a5").voicing()
   .s("gm_choir_aahs")
   .mask("<0 0 0 0 1 1 1 1>")
   .attack(2).release(4).lpf(1800).room(.95).gain(.3)
+  
+// Sombre Bass*
+$: note("<b1 g1 e2 f#1 b1 e2 g1 a1>")
+  .struct("x ~ ~ ~ ~ ~ x ~")
+  .s("triangle")
+  .attack(.05).decay(.8).sustain(.3).release(1.5)
+  .lpf(sine.range(200,600).slow(16))
+  .gain(.7).orbit(2)
+  .mask("<0!8 1!8>")
+
+$: note("<b0 g0 e1 f#0 b0 e1 g0 a0>")
+  .s("sine").attack(.2).release(2)
+  .lpf(110).gain(.6).orbit(2)
+  .mask("<0!8 1!8>")
+
+// Sombre Chords*
+$: chord("<Bm9 G^7 Em9 F#m7 Bm9 Em9 G^7 A7sus>").voicing()
+  .s("gm_pad_warm")
+  .attack(2).release(4)
+  .lpf(sine.range(500,1800).slow(16))
+  .room(.95).size(.95).gain(.5)
+  .mask("<0!8 1!8>")
+
+$: chord("<Bm9 G^7 Em9 F#m7 Bm9 Em9 G^7 A7sus>").anchor("d4").voicing()
+  .s("gm_cello")
+  .attack(.8).release(3)
+  .lpf(1500).room(.8).gain(.35)
+  .mask("<0!8 1!8>")
 
 // Shimmer
 $: note("<d1 b0 g0 a0 d1 f#0 b0 e1>").s("sine")
