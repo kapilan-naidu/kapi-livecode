@@ -6,6 +6,14 @@ samples({
   vintage: 'vintage-break_140bpm.wav',
 }, 'https://raw.githubusercontent.com/kapilan-naidu/kapi-livecode/main/samples/breaks/')
 
+samples({
+  tvox: [
+    'techy-g_min_130-01.wav',
+    'techy-g_min_130-02.wav',
+    'techy-g_min_130-03.wav',
+  ]
+}, 'https://raw.githubusercontent.com/kapilan-naidu/kapi-livecode/main/samples/g-min_techy-vox/')
+
 setcpm(130/4)
 
 // ===== LIBRARY =====
@@ -21,10 +29,10 @@ const vn2 = "[1 ~ 3 ~ 5 ~ 7 ~ 9 ~ 11 ~ 13 ~ 15 ~]/2"     // on-slice hats
 const vn3 = "[~ ~ 2 ~ ~ ~ 6 ~ ~ ~ 10 ~ ~ ~ 14 ~]/2"      // snares only
 const vn4 = "[~ 1 ~ 3 2 5 ~ 7 ~ 9 ~ 11 6 13 ~ 15]/2"     // hats + snare pickups
 
-// glitch chops (slices from glitch / chopper)
-const gl1 = "[~ 1 ~ 3 ~ ~ 6 ~ ~ ~ 10 11 ~ ~ 14 ~]/2"        // sparse clicks
-const gl2 = "[1 1 ~ 3 ~ 6 6 ~ 10 10 ~ 11 ~ 14 14 ~]/2"      // stutters
-const gl3 = irand(16).segment(8)                            // random slice every 8th
+// glitch chops
+const gl1 = "[~ 1 ~ 3 ~ ~ 6 ~ ~ ~ 10 11 ~ ~ 14 ~]/2"     // sparse clicks
+const gl2 = "[1 1 ~ 3 ~ 6 6 ~ 10 10 ~ 11 ~ 14 14 ~]/2"   // stutters
+const gl3 = irand(16).segment(8)                         // random slices
 
 // bass (2 bars, G minor)
 const A = "[g2@2 ~ g3 ~ ~ g2 ~ ~ bb2@2 ~ d3 ~ g2 ~ ~ g2 ~ ~ g3 ~ f3@2 ~ ~ g2@2 ~ c3 ~ d3]/2"   // pops + approach notes
@@ -34,59 +42,64 @@ const D = "[g2@6 ~ ~ bb2@2 ~ ~ d3 ~ ~ ~ ~ ~ f2@3 ~ g2 ~ ~ c3@2 ~ ~ ~ bb2 ~]/2"  
 const E = "[g2 ~ ~ g2 ~ ~ g3 ~ ~ g2 ~ ~ bb2 ~ ~ ~ d3 ~ ~ c3 ~ ~ bb2 ~ ~ f2 ~ ~ g2 ~ ~ ~]/2"   // 3-3-3-3-4
 const F = "[~ ~ g2 ~ ~ ~ g2 ~ ~ ~ bb2 ~ ~ ~ g2 ~ ~ ~ g2 ~ ~ ~ d3 ~ ~ ~ c3 ~ g2 f2 g2 ab2]/2"   // offbeat + turnaround
 
-// bass accents
 const acc0 = "1"
 const acc1 = "[1.2 .6 .9 .6]*4"
 const acc2 = "[1.2 .5 .8 .5 1 .5 .8 .5]*2"
 
-// Gm -> Eb -> Gm -> F, every 2 bars
-const trans = "<0 -4 0 -2>/2"
+const trans = "<0 -4 0 -2>/2"   // Gm -> Eb -> Gm -> F, 2 bars each
 
-// organ progressions (2 bars per chord, follows the bass: G, Eb, G, F)
+// organ progressions (2 bars per chord)
 const Q1 = "<Gm9 Eb^7 Gm9 F9>/2"
 const Q2 = "<Gm7 Eb^9 Gm7 F7>/2"
-const Q3 = "<Gm9 Gm9 Gm9 Gm9>/2"      // static
-const Q4 = "<Gm9 Eb^7 Bb^7 F9>/2"     // lifted
-const Q5 = "<Gm Eb Gm F>/2"          // pure triads
-const Q6 = "<Gm7 Eb Gm7 F>/2"        // 7ths on the minors only
-const Q7 = "<Gm7 Eb^7 Gm7 F6>/2"     // no 9ths
+const Q3 = "<Gm9 Gm9 Gm9 Gm9>/2"   // static
+const Q4 = "<Gm9 Eb^7 Bb^7 F9>/2"   // lifted
+const Q5 = "<Gm Eb Gm F>/2"         // triads
+const Q6 = "<Gm7 Eb Gm7 F>/2"       // 7ths on the minors
+const Q7 = "<Gm7 Eb^7 Gm7 F6>/2"    // no 9ths
 
 // stab rhythms
 const S1 = "~ ~ x ~ ~ x ~ ~ ~ x ~ ~ x ~ ~ ~"   // off-kilter
 const S2 = "x ~ ~ x ~ ~ x ~ ~ ~ x ~ ~ ~ ~ ~"   // 3-3-2
 const S3 = "~ x ~ ~ ~ x ~ x ~ ~ ~ x ~ ~ x ~"   // skippy
-const S4 = "~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~"   // sparse, on the offbeats
+const S4 = "~ ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~"   // sparse offbeats
 const S5 = "[~ ~ x ~ ~ x ~ ~ ~ x ~ ~ ~ ~ ~ ~ ~ ~ x ~ ~ ~ ~ x ~ ~ x x ~ ~ ~ ~]/2"   // 2-bar
 const S6 = "[~ x ~ x ~ ~ x ~ ~ x ~ x ~ ~ x ~ ~ x ~ ~ x ~ ~ ~ ~ x ~ x [x x] ~ x ~]/2" // 2-bar rolling
 
+// vox gates (8 steps per bar)
+const vg1 = "1"                    // open
+const vg2 = "1 1 0 1 1 0 1 1"      // 3-3-2 stutter
+const vg3 = "1 0 1 0 1 0 1 0"      // half-time chop
+const vg4 = "1 1 1 1 1 1 0 0"      // tail cut
+const vg5 = "0 0 0 0 1 1 1 1"      // second half only
+
 // ===== CONTROLS =====
-const perc = bg2
-const tops = vn1
-const snrs = vn3
-
-const gsrc = "glitch"   // or "chopper"
-const gl   = gl1
-
-const glOn    = 1       // glitch fills
-const smallOn = 1       // shaker, rim, cowbell
-
-const bs   = A
-const acc  = acc2
-
+// pickers
+const perc   = bg2
+const tops   = vn1
+const snrs   = vn3
+const gsrc   = "glitch"                 // or "chopper"
+const gl     = gl1
+const bs     = A
+const acc    = acc2
 const prog   = Q6
 const rhy    = S5
-const ovoice = "gm_percussive_organ"   // gm_drawbar_organ, gm_percussive_organ, gm_church_organ
+const ovoice = "gm_percussive_organ"    // gm_drawbar_organ, gm_church_organ
+const vgate  = vg1
+const vsel   = irand(3)                 // new loop every 8 bars; 0-2 to lock
+const rlen   = 16                       // riser length in bars
 
-const percOn = 1
-const topsOn = 1
-const kick   = 1
-const hats   = 1
-const clap   = 1
-const bass   = 1
-const stabs  = 1
-
-const rlen  = 16     // bars per build
-const riser = 0     // 1/0 to activate
+// on / off
+const percOn  = 1
+const topsOn  = 1
+const kick    = 1
+const hats    = 1
+const clap    = 1
+const glOn    = 1
+const smallOn = 1
+const bass    = 1
+const stabs   = 1
+const riser   = 0
+const vocals  = 1
 
 // ===== DRUMS =====
 $: s("bongo").splice(16, perc)
@@ -115,7 +128,7 @@ $: s("<bd*4 bd*4 bd*4 [bd bd bd [bd? [bd bd]?]]>").bank("tr909")
   .gain(.45).dec(.08).hpf(350)
   .mask(kick)
 
-// hats
+// hats + clap
 $: s("[~ oh]*4").bank("tr909").gain(.45).hpf(6000).dec(.12).mask(hats)
 
 $: s("hh*16").bank("tr909")
@@ -128,7 +141,7 @@ $: s("hh*16").bank("tr909")
 $: s("<[~ cp ~ cp]!15 [[~ cp? cp ~ cp? cp? cp [cp cp?]?] | [~ cp [~ cp?] cp? [~ cp] cp? cp [cp? cp]]]>")
   .bank("dmx").gain(.5).room(.25).hpf(300).mask(clap)
 
-// ===== GLITCH =====
+// ===== TEXTURE =====
 $: s(gsrc).splice(16, gl)
   .gain(.6).hpf(400)
   .degradeBy(.7)
@@ -138,11 +151,10 @@ $: s(gsrc).splice(16, gl)
   .mask("<0 0 0 1>")
   .mask(glOn)
 
-// ===== SMALL PERC =====
 $: s("sh*16").bank("linndrum")
   .gain("[.1 .3 .15 .35]*4")
   .degradeBy(.35)
-  .pan(rand).hpf(5000).postgain(0.4)
+  .pan(rand).hpf(5000).postgain(.4)
   .mask(smallOn)
 
 $: s("~ ~ ~ rim ~ ~ rim? ~ ~ ~ rim? ~ ~ rim ~ ~").bank("tr909")
@@ -179,6 +191,7 @@ $: bassline
   .gain(.5).orbit(2)
   .mask(bass)
 
+// ===== ORGAN =====
 $: chord(prog).anchor("d4").voicing().struct(rhy)
   .s(ovoice)
   .release(.08)
@@ -188,8 +201,7 @@ $: chord(prog).anchor("d4").voicing().struct(rhy)
   .gain(.65).orbit(3)
   .mask(stabs)
 
-// RISER
-
+// ===== RISER =====
 $: s("white*16")
   .hpf(saw.range(300,9000).slow(rlen))
   .gain(saw.range(.02,.5).slow(rlen))
@@ -198,3 +210,14 @@ $: s("white*16")
   .orbit(4)
   .mask(riser)
 
+// ===== VOX =====
+$: s("tvox").n(vsel).chop(64).loopAt(8)
+  .mask(vgate)
+  .hpf(sine.range(250,1400).slow(24))
+  .lpf(sine.range(4000,10000).slow(16))
+  .pan(perlin.range(.1,.9))
+  .sometimesBy(.2, x=>x.lpf(900))
+  .delay(.4).delaytime(.2).delayfeedback(.5)
+  .room(.6).size(.8)
+  .gain(.4).orbit(5)
+  .mask(vocals)
